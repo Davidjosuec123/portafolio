@@ -1,0 +1,33 @@
+# See http://help.github.com/ignore-files for a full infographic on git ignore patterns
+# dependencies
+/node_modules/
+/.pnp
+/yarn.lock
+# testing
+/coverage/
+
+# next.js
+/.next/
+/out/
+
+# production
+/dist/
+/*.local
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# auth
+.auth/
+
+# middleware
+# vercel
+.vercel
+
+# astro
+/.cache/
+/astro-output/
