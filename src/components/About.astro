@@ -11,15 +11,27 @@ import { site } from "../data/site.ts";
         A reliable creative partner behind the scenes.
       </p>
       <p class="about-paragraph reveal">
-        {site.aboutParagraph}
+        {site.aboutParagraph.split("\n\n")[0]}
       </p>
+      <p class="about-paragraph reveal">
+        {site.aboutParagraph.split("\n\n")[1]}
+      </p>
+
+      <h3 class="about-subheading reveal">
+        {site.aboutSubheading}
+      </h3>
+      <ul class="about-bullets reveal">
+        {site.aboutBullets.map((bullet) => (
+          <li>{bullet}</li>
+        ))}
+      </ul>
     </div>
 
     <div class="about-video">
       <div class="video-thumbnail" aria-hidden="true">
         <div class="video-placeholder">DAVID'S REEL — 30-45s</div>
         <button class="video-play" aria-label="Ver video de David (30-45s, subtítulos EN/ES)">
-          ▶
+          PLAY
         </button>
       </div>
     </div>
@@ -39,6 +51,66 @@ import { site } from "../data/site.ts";
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
     align-items: center;
+  }
+
+  .about-subheading {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--color-paper);
+    margin: 2rem 0 1rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .about-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about-bullets li {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.95rem;
+    color: var(--color-paper);
+    line-height: 1.6;
+    opacity: 0.9;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .about-bullets li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    color: var(--color-topaz);
+  }
+
+  @media (max-width: 768px) {
+    .about {
+      padding: 4rem 1.5rem 3rem 1.5rem;
+    }
+
+    .about-wrapper {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-eyebrow {
+      font-size: clamp(2rem, 8vw, 2.5rem);
+    }
+
+    .about-serif {
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+    }
+
+    .about-subheading {
+      font-size: clamp(1.75rem, 6vw, 2.25rem);
+    }
   }
 
   .about-eyebrow {

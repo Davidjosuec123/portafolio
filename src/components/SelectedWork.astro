@@ -16,12 +16,15 @@ import { projects } from "../data/projects.ts";
             number={project.number}
             title={project.title}
             category={project.category}
+            year={project.year}
+            role={project.role}
             ratio={project.ratio}
+            gridColumns={project.gridColumns}
             thumbnail={project.thumbnail}
             videoId={project.videoId}
             isFirst={project.number === 'No. 01'}
-            role={project.role}
-            year={project.year}
+            isPublished={project.isPublished}
+            publishedNote={project.publishedNote}
           />
         </div>
       ))}
