@@ -9,9 +9,7 @@
   // Configuración de assets estáticos
   "assets": {
     // Directorio donde Astro genera el build estático
-    "directory": "./dist",
-    // Enlace para acceder a los assets desde el Worker (opcional)
-    "binding": "ASSETS"
+    "directory": "./dist"
   },
 
   // Observabilidad opcional
