@@ -1,0 +1,21 @@
+// wrangler.jsonc — Cloudflare Workers Static Assets
+{
+  // Nombre del proyecto (puedes cambiarlo)
+  "name": "david-camejo-portfolio",
+
+  // Fecha de compatibilidad (usa la fecha de hoy o una reciente)
+  "compatibility_date": "2026-12-23",
+
+  // Configuración de assets estáticos
+  "assets": {
+    // Directorio donde Astro genera el build estático
+    "directory": "./dist",
+    // Enlace para acceder a los assets desde el Worker (opcional)
+    "binding": "ASSETS"
+  },
+
+  // Observabilidad opcional
+  "observability": {
+    "enabled": true
+  }
+}
