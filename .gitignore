@@ -31,3 +31,4 @@
 # astro
 /.cache/
 /astro-output/
+/.astro/
