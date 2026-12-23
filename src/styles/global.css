@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colores — Design tokens */
+  --color-black: #0B0B0A;
+  --color-charcoal: #111110;       /* main background */
+  --color-charcoal-2: #191816;
+  --color-paper: #E8E2D6;          /* main text */
+  --color-muted: #96918A;          /* secondary text */
+  --color-topaz: #90240A;          /* button backgrounds, thin lines, hover */
+  --color-burnt: #682B19;          /* gradients */
+  --color-terracotta: #54251D;     /* gradients */
+  --color-warmred: #762C20;        /* gradients */
+  --color-gunmetal: #182D25;       /* background of the Process block only */
+
+  /* Tipografía */
+  --font-display: "Bebas Neue", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Instrument Sans", sans-serif;
+
+  /* Tamaños de fuente tipográficos */
+  --text-display: clamp(4.5rem, 14vw, 13rem);      /* Hero headline */
+  --text-serif: clamp(1.5rem, 3vw, 2.5rem);        /* Serif italic emotional phrases */
+  --text-sans-body: 16px;                          /* Sans body */
+  --text-sans-metadata: 12px;                      /* Sans metadata */
+
+  /* Line height para display */
+  --leading-display: 0.88;
+
+  /* Metadata letter-spacing */
+  --tracking-metadata: 0.18em;
+}
+
+/* Importar fuentes self-hosted */
+@import "@fontsource/bebas-neue";
+@import "@fontsource/cormorant-garamond";
+@import "@fontsource-variable/instrument-sans";
+
+/* Utilidades globales */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-charcoal);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-sans-body);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: var(--leading-display);
+  margin: 0;
+  padding: 0;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.metadata {
+  font-size: var(--text-sans-metadata);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-metadata);
+  color: var(--color-muted);
+}

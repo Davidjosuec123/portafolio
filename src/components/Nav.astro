@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+---
+
+<nav class="nav">
+  <div class="nav-monogram">DC</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+  }
+
+  .nav-monogram {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.75rem;
+    letter-spacing: 0.1em;
+    color: var(--color-paper);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--color-paper);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links li a:hover {
+    color: var(--color-muted);
+  }
+
+  /* Mobile: same 3 links, small, no hamburger */
+  @media (max-width: 768px) {
+    .nav {
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-monogram {
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      gap: 1rem;
+    }
+
+    .nav-links li a {
+      font-size: 0.8rem;
+    }
+  }
+</style>

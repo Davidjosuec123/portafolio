@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+---
+
+<Base
+  title="David Camejo — Remote Video Editor"
+  description="Remote video editor for wedding filmmakers and agencies. Wedding films, XV films, events, social video."
+  ogImage="/og-image.jpg"
+>
+  <Nav />
+
+  <main class="type-test" style="padding: 4rem 2rem; max-width: 720px; margin: 0 auto;">
+    <h1 class="headline" style="font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; font-size: clamp(4.5rem, 14vw, 13rem); line-height: 0.88; color: var(--color-paper); margin-bottom: 2rem;">
+      CINEMATIC FILMS
+    </h1>
+
+    <p class="serif-phrase" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.5rem, 3vw, 2.5rem); color: var(--color-paper); margin-bottom: 1.5rem;">
+      Turning moments into films worth remembering.
+    </p>
+
+    <p class="intro" style="font-family: 'Instrument Sans', sans-serif; font-size: 16px; color: var(--color-paper); line-height: 1.6;">
+      Remote video editor for wedding filmmakers and agencies.
+    </p>
+  </main>
+</Base>
+
+<style>
+  .type-test {
+    min-height: 80svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+</style>
