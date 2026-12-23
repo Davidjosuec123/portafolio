@@ -1,0 +1,171 @@
+---
+let isOpen = false;
+let videoId = '';
+---
+
+<div class="videomodal-wrapper">
+  {isOpen ? (
+    <dialog
+      class="videomodal-dialog"
+      ref={(el) => {
+        if (el) {
+          el.showModal();
+          el.addEventListener('click', handleDialogClick);
+        }
+      }}
+    >
+      <div class="videomodal-content">
+        <button class="videomodal-close" id="close-video">✕</button>
+
+        {videoId ? (
+          <div class="videomodal-player" id="video-player">
+            <iframe
+              src={`https://player.vimeo.com/video/${videoId}?autoplay=1`}
+              title="Video del proyecto"
+              allow="fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+              width="100%"
+              height="100%"
+            ></iframe>
+          </div>
+        ) : null}
+      </div>
+    </dialog>
+  ) : null}
+</div>
+
+<script>
+  const cards = document.querySelectorAll('button[data-video-id]');
+  const dialog = document.querySelector('.videomodal-dialog');
+  const closeBtn = document.getElementById('close-video');
+  const player = document.getElementById('video-player');
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('data-video-id');
+      if (id) {
+        videoId = id;
+        isOpen = true;
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  });
+
+  function closeModal() {
+    isOpen = false;
+    document.body.style.overflow = '';
+    if (dialog) dialog.close();
+    if (player) {
+      player.innerHTML = '';
+    }
+  }
+
+  function handleDialogClick(event) {
+    if (event.target === dialog) {
+      closeModal();
+    }
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      closeModal();
+    }
+  });
+</script>
+
+<style>
+  .videomodal-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+  }
+
+  .videomodal-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: rgba(11, 11, 10, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 101;
+  }
+
+  .videomodal-dialog[open] {
+    display: flex;
+  }
+
+  .videomodal-content {
+    position: relative;
+    width: clamp(60vw, 80vw, 90vw);
+    height: clamp(35vh, 50vh, 60vh);
+    max-width: 1080px;
+    max-height: 720px;
+    background-color: var(--color-black);
+  }
+
+  .videomodal-close {
+    position: absolute;
+    top: -3.5rem;
+    right: 0;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-paper);
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .videomodal-close:hover {
+    color: var(--color-topaz);
+  }
+
+  .videomodal-close:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 2px;
+  }
+
+  .videomodal-player {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: var(--color-black);
+  }
+
+  .videomodal-player iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .videomodal-content {
+      width: 92vw;
+      height: 52vh;
+    }
+
+    .videomodal-close {
+      top: -3rem;
+      right: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.25rem;
+    }
+  }
+</style>

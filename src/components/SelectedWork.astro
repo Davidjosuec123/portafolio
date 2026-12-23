@@ -1,0 +1,91 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import VideoModal from "./VideoModal.astro";
+import { projects } from "../data/projects.ts";
+---
+
+<section id="work" class="selected-work" aria-label="Selected Work">
+  <div class="section-wrapper">
+    <h2 class="section-title">SELECTED WORK</h2>
+
+    <div class="work-grid">
+      {projects.map((project) => (
+        <div class="work-item" style={`grid-column: ${project.gridColumns};`}>
+          <ProjectCard
+            number={project.number}
+            title={project.title}
+            category={project.category}
+            ratio={project.ratio}
+            thumbnail={project.thumbnail}
+            videoId={project.videoId}
+            isFirst={project.number === 'No. 01'}
+            role={project.role}
+            year={project.year}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <VideoModal />
+</section>
+
+<style>
+  .selected-work {
+    padding: 6rem 2rem 8rem 2rem;
+    background-color: var(--color-charcoal);
+  }
+
+  .section-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(3rem, 6vw, 4rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--color-paper);
+    margin: 0 0 3rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  .work-item {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+  }
+
+  /* No.03: pushed down 8rem */
+  .work-item:nth-child(3) {
+    margin-top: 8rem;
+  }
+
+  @media (max-width: 768px) {
+    .selected-work {
+      padding: 4rem 1.5rem 6rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 8vw, 3rem);
+      margin-bottom: 2rem;
+    }
+
+    .work-grid {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2rem;
+    }
+
+    .work-item {
+      grid-column: 1 !important;
+      margin-top: 0 !important;
+    }
+  }
+</style>

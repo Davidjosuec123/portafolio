@@ -1,0 +1,241 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  category: string;
+  ratio: string;
+  thumbnail: string;
+  videoId?: string;
+  isFirst?: boolean;
+  role?: string;
+  year?: string;
+}
+
+const { number, title, category, ratio, thumbnail, videoId, isFirst = false, role, year } = Astro.props;
+
+const [w, h] = ratio.split(':').map(Number);
+const aspectRatio = (h / w) * 100;
+---
+
+<button
+  class={`project-card project-card--${number.replace(/\s/g, '')}`}
+  aria-label={`Ver proyecto ${number}: ${title}`}
+  data-video-id={videoId ?? ''}
+>
+  <div class="card-ratio" style="--aspect-ratio: {aspectRatio}%;">
+    <div class="card-image" aria-hidden="true">
+      <img
+        src={thumbnail}
+        alt={`Thumbnail proyecto ${number}: ${title}`}
+        loading="lazy"
+        decoding="async"
+        width="100%"
+        height="100%"
+        style="object-fit: cover; width: 100%; height: 100%; display: block;"
+      />
+      <div class="card-overlay" aria-hidden="true"></div>
+      <div class="card-number">{number}</div>
+      {isFirst && (
+        <>
+          <div class="card-year">{year ?? 'TODO'}</div>
+        </>
+      )}
+    </div>
+
+    <div class="card-meta">
+      <div class="card-title">{title}</div>
+      <div class="card-category">{category}</div>
+      <div class="card-divider" aria-hidden="true"></div>
+      {isFirst && role && year ? (
+        <table class="card-credits" aria-label="Créditos del proyecto">
+          <tbody>
+            <tr>
+              <td class="credits-label">ROLE</td>
+              <td class="credits-value">{role}</td>
+            </tr>
+            <tr>
+              <td class="credits-label">CATEGORY</td>
+              <td class="credits-value">{category}</td>
+            </tr>
+            <tr>
+              <td class="credits-label">YEAR</td>
+              <td class="credits-value">{year}</td>
+            </tr>
+          </tbody>
+        </table>
+      ) : null}
+    </div>
+  </div>
+</button>
+
+<style>
+  .project-card {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+  }
+
+  .project-card:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 2px;
+  }
+
+  .card-ratio {
+    position: relative;
+    width: 100%;
+    padding-bottom: var(--aspect-ratio);
+    overflow: hidden;
+  }
+
+  .card-image {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-charcoal-2);
+    overflow: hidden;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms ease;
+    will-change: transform;
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 10, 0.35) 0%,
+      rgba(11, 11, 10, 0.15) 100%
+    );
+    transition: background 700ms ease;
+  }
+
+  .card-number {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 3;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-paper);
+    opacity: 0.9;
+  }
+
+  .card-year {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 3;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-paper);
+    opacity: 0.9;
+  }
+
+  /* No.01: year moves to top-left inside image area; handled via card-number position */
+
+  .card-meta {
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .card-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--color-paper);
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  .card-category {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-muted);
+    margin: 0 0 0.75rem 0;
+  }
+
+  .card-divider {
+    height: 1px;
+    background-color: var(--color-muted);
+    opacity: 0.4;
+    width: 100%;
+    margin: 0;
+    border: none;
+  }
+
+  .card-credits {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0 0 0;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-muted);
+  }
+
+  .card-credits td {
+    padding: 0.18rem 0;
+    border-bottom: 1px solid var(--color-muted);
+    border-bottom-color: var(--color-muted);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-muted);
+  }
+
+  .card-credits tr:last-child td {
+    border-bottom: none;
+  }
+
+  .card-credits .credits-label {
+    padding-right: 0.5rem;
+    color: var(--color-paper);
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .card-credits .credits-value {
+    text-align: right;
+    color: var(--color-muted);
+  }
+
+  /* Hover effects */
+  .project-card:hover .card-image img {
+    transform: scale(1.03);
+  }
+
+  .project-card:hover .card-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 10, 0.2) 0%,
+      rgba(11, 11, 10, 0.05) 100%
+    );
+  }
+
+  /* Mobile: one column, social projects side by side in two columns handled by parent grid */
+  @media (max-width: 768px) {
+    .card-title {
+      font-size: 1rem;
+    }
+    .card-category {
+      font-size: 0.7rem;
+    }
+  }
+</style>
