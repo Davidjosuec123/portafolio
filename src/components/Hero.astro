@@ -1,0 +1,174 @@
+---
+import "../styles/global.css";
+---
+
+<section class="hero" id="hero" aria-label="Hero">
+  <!-- Placeholder image: plain dark gradient labeled "HERO STILL" -->
+  <div class="hero-image" aria-hidden="true">
+    <div class="hero-placeholder">HERO STILL</div>
+  </div>
+
+  <!-- Dark gradient overlay, stronger at bottom-left -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Content aligned bottom-left -->
+  <div class="hero-content">
+    <h1 class="hero-headline">
+      <span class="line line-1">CINEMATIC /</span>
+      <span class="line line-2 serif">wedding</span>
+      <span class="line line-3">/ FILMS</span>
+    </h1>
+
+    <p class="hero-serif">
+      Turning moments into films worth remembering.
+    </p>
+
+    <p class="hero-sans">
+      Remote video editor for wedding filmmakers and agencies.
+    </p>
+
+    <button class="hero-play" aria-label="Watch my showreel">
+      WATCH MY SHOWREEL
+    </button>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-black);
+    display: flex;
+    align-items: flex-end;
+    padding: 3rem 2rem;
+    box-sizing: border-box;
+  }
+
+  /* Placeholder image: full-bleed dark gradient */
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      80vw 60vh at 50% 30%,
+      #2a2622 0%,
+      #0B0B0A 60%,
+      #0B0B0A 100%
+    );
+  }
+
+  .hero-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-muted);
+    opacity: 0.5;
+  }
+
+  /* Dark gradient overlay, stronger at bottom-left */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      70vw 60vh at 10% 90%,
+      rgba(11, 11, 10, 0.35) 0%,
+      rgba(11, 11, 10, 0.15) 40%,
+      transparent 100%
+    );
+  }
+
+  /* Content bottom-left */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 48rem;
+  }
+
+  .hero-headline {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(4.5rem, 14vw, 13rem);
+    line-height: 0.88;
+    text-transform: uppercase;
+    color: var(--color-paper);
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-headline .line {
+    display: block;
+  }
+
+  .hero-headline .line-2 {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    text-transform: lowercase;
+    color: var(--color-paper);
+  }
+
+  .hero-serif {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--color-paper);
+    margin: 0 0 1rem 0;
+    line-height: 1.2;
+  }
+
+  .hero-sans {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 1rem;
+    color: var(--color-paper);
+    margin: 0 0 2rem 0;
+    opacity: 0.9;
+  }
+
+  /* Play button */
+  .hero-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background-color: transparent;
+    color: var(--color-paper);
+    border: 1px solid var(--color-paper);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: all 300ms ease;
+  }
+
+  .hero-play:hover {
+    background-color: var(--color-paper);
+    color: var(--color-charcoal);
+  }
+
+  .hero-play:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 2px;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .hero {
+      padding: 2rem 1.5rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 10vw, 8rem);
+    }
+
+    .hero-serif {
+      font-size: clamp(1.25rem, 4vw, 2rem);
+    }
+  }
+</style>
