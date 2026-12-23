@@ -75,3 +75,76 @@ h6 {
   letter-spacing: var(--tracking-metadata);
   color: var(--color-muted);
 }
+
+/* Gradients — radial only, opacity 0.08–0.22, size 60vw+, fading to transparent */
+.gradient-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    60vw 60vh at 10% 90%,
+    rgba(104, 43, 25, 0.18) 0%,
+    rgba(84, 37, 29, 0.12) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.gradient-selected-work {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60vw;
+  height: 100%;
+  z-index: 0;
+  background: radial-gradient(
+    60vw 60vh at 100% 50%,
+    rgba(116, 44, 32, 0.16) 0%,
+    rgba(84, 37, 29, 0.1) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.gradient-contact {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    60vw 60vh at 50% 100%,
+    rgba(84, 37, 29, 0.16) 0%,
+    rgba(104, 43, 25, 0.1) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Film grain — inline SVG noise, opacity 0.04, pointer-events none */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.04;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Motion utilities */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

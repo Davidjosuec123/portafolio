@@ -4,15 +4,16 @@ import { site } from "../data/site.ts";
 ---
 
 <section id="contact" class="contact" aria-label="Contact">
+  <div class="gradient-contact" aria-hidden="true"></div>
   <div class="contact-wrapper">
     <div class="contact-content">
-      <h2 class="contact-headline">
+      <h2 class="contact-headline reveal">
         LET'S MAKE /
-        <span class="contact-something serif">something</span> /
+        <span class="contact-something serif reveal">something</span> /
         MEMORABLE.
       </h2>
 
-      <p class="contact-serif">
+      <p class="contact-serif reveal">
         Have footage? Let's create something worth remembering.
       </p>
 
@@ -29,6 +30,7 @@ import { site } from "../data/site.ts";
   .contact {
     padding: 6rem 2rem 4rem 2rem;
     background-color: var(--color-charcoal);
+    position: relative;
   }
 
   .contact-wrapper {

@@ -5,8 +5,9 @@ import { projects } from "../data/projects.ts";
 ---
 
 <section id="work" class="selected-work" aria-label="Selected Work">
+  <div class="gradient-selected-work" aria-hidden="true"></div>
   <div class="section-wrapper">
-    <h2 class="section-title">SELECTED WORK</h2>
+    <h2 class="section-title reveal">SELECTED WORK</h2>
 
     <div class="work-grid">
       {projects.map((project) => (
@@ -34,6 +35,7 @@ import { projects } from "../data/projects.ts";
   .selected-work {
     padding: 6rem 2rem 8rem 2rem;
     background-color: var(--color-charcoal);
+    position: relative;
   }
 
   .section-wrapper {
