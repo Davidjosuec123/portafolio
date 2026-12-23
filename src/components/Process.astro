@@ -1,0 +1,135 @@
+---
+import "../styles/global.css";
+---
+
+<section id="process" class="process" aria-label="How we work">
+  <div class="process-wrapper">
+    <h2 class="process-title">HOW WE WORK</h2>
+
+    <div class="process-columns">
+      <div class="process-column">
+        <div class="process-number">1</div>
+        <h3 class="process-step-title">Send your footage</h3>
+        <p class="process-step-desc">Share your files and your style references.</p>
+        <div class="process-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="process-column">
+        <div class="process-number">2</div>
+        <h3 class="process-step-title">Review the cut</h3>
+        <p class="process-step-desc">You get a first edit and send your notes.</p>
+        <div class="process-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="process-column">
+        <div class="process-number">3</div>
+        <h3 class="process-step-title">Receive the final film</h3>
+        <p class="process-step-desc">Delivered ready for your client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding: 4rem 2rem 6rem 2rem;
+    background-color: var(--color-gunmetal);
+  }
+
+  .process-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .process-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(3rem, 6vw, 4rem);
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--color-paper);
+    margin: 0 0 3rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .process-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    border-left: 1px solid var(--color-muted);
+    border-bottom: 1px solid var(--color-muted);
+  }
+
+  .process-column {
+    padding: 2rem;
+    border-top: 1px solid var(--color-muted);
+    border-right: 1px solid var(--color-muted);
+  }
+
+  .process-number {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-muted);
+    margin: 0 0 1rem 0;
+  }
+
+  .process-step-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    line-height: 0.88;
+    color: var(--color-paper);
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  .process-step-desc {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    color: var(--color-paper);
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .process-divider {
+    height: 1px;
+    background-color: var(--color-muted);
+    opacity: 0.3;
+    margin: 1.5rem 0 0 0;
+  }
+
+  @media (max-width: 768px) {
+    .process {
+      padding: 3rem 1.5rem 4rem 1.5rem;
+    }
+
+    .process-title {
+      font-size: clamp(2rem, 8vw, 3rem);
+      margin-bottom: 2rem;
+    }
+
+    .process-columns {
+      grid-template-columns: 1fr;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .process-column {
+      padding: 1.5rem 0;
+      border-top: none;
+      border-right: none;
+    }
+
+    .process-column:not(:last-child) {
+      border-bottom: 1px solid var(--color-muted);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .process-divider {
+      display: none;
+    }
+  }
+</style>

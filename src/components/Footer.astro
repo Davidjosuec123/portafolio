@@ -1,0 +1,151 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site.ts";
+---
+
+<footer class="footer" aria-label="Footer">
+  <div class="footer-wrapper">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-monogram">DC</div>
+        <p class="footer-serif-line">{site.footerSerifLine}</p>
+      </div>
+
+      <nav class="footer-nav">
+        <ul class="footer-nav-list">
+          <li><a href="#work" class="footer-nav-link">Work</a></li>
+          <li><a href="#about" class="footer-nav-link">About</a></li>
+          <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <p class="footer-contact-label">Contact</p>
+        <a href={`mailto:${site.email}`} class="footer-contact-link">{site.email}</a>
+        <a href={site.whatsapp} class="footer-contact-link">WhatsApp</a>
+        <a href={site.instagram} class="footer-contact-link">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-divider" aria-hidden="true"></div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 4rem 2rem 2rem 2rem;
+    background-color: var(--color-charcoal);
+    border-top: 1px solid var(--color-muted);
+  }
+
+  .footer-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    border-top: 1px solid var(--color-muted);
+    padding-top: 2rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-monogram {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.75rem;
+    letter-spacing: 0.1em;
+    color: var(--color-paper);
+  }
+
+  .footer-serif-line {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-paper);
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .footer-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-nav-link {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+
+  .footer-nav-link:hover {
+    color: var(--color-muted);
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-contact-label {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .footer-contact-link {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+
+  .footer-contact-link:hover {
+    color: var(--color-muted);
+  }
+
+  .footer-divider {
+    height: 1px;
+    background-color: var(--color-muted);
+    opacity: 0.3;
+    margin: 2rem 0 0 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer {
+      padding: 3rem 1.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-monogram {
+      font-size: 1.25rem;
+    }
+  }
+</style>
